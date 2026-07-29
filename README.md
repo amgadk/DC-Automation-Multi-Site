@@ -22,38 +22,38 @@
 
 ## Fabric Switches and Management IP
 
-| POD | Type | Node | Management IP | Platform | Provisioned in CloudVision | Serial Number |
-| --- | ---- | ---- | ------------- | -------- | -------------------------- | ------------- |
-| FABRIC | l3leaf | dc1-borderleaf1 | 192.168.0.107/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc1-borderleaf2 | 192.168.0.108/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc1-leaf1 | 192.168.0.101/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc1-leaf2 | 192.168.0.102/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc1-leaf3 | 192.168.0.103/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc1-leaf4 | 192.168.0.104/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc1-leaf5 | 192.168.0.105/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc1-leaf6 | 192.168.0.106/24 | vEOS-lab | Provisioned | - |
-| FABRIC | spine | dc1-spine1 | 192.168.0.111/24 | vEOS-lab | Provisioned | - |
-| FABRIC | spine | dc1-spine2 | 192.168.0.112/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc2-borderleaf1 | 192.168.0.207/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc2-borderleaf2 | 192.168.0.208/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc2-leaf1 | 192.168.0.201/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc2-leaf2 | 192.168.0.202/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc2-leaf3 | 192.168.0.203/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc2-leaf4 | 192.168.0.204/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc2-leaf5 | 192.168.0.205/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc2-leaf6 | 192.168.0.206/24 | vEOS-lab | Provisioned | - |
-| FABRIC | spine | dc2-spine1 | 192.168.0.113/24 | vEOS-lab | Provisioned | - |
-| FABRIC | spine | dc2-spine2 | 192.168.0.114/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc3-borderleaf1 | 192.168.0.137/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc3-borderleaf2 | 192.168.0.138/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc3-leaf1 | 192.168.0.131/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc3-leaf2 | 192.168.0.132/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc3-leaf3 | 192.168.0.133/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc3-leaf4 | 192.168.0.134/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc3-leaf5 | 192.168.0.135/24 | vEOS-lab | Provisioned | - |
-| FABRIC | l3leaf | dc3-leaf6 | 192.168.0.136/24 | vEOS-lab | Provisioned | - |
-| FABRIC | spine | dc3-spine1 | 192.168.0.115/24 | vEOS-lab | Provisioned | - |
-| FABRIC | spine | dc3-spine2 | 192.168.0.116/24 | vEOS-lab | Provisioned | - |
+| POD | Type | Node | Management IP | Provisioned in CloudVision |
+| --- | ---- | ---- | ------------- | -------------------------- |
+| FABRIC | l3leaf | dc1-borderleaf1 | 192.168.0.107/24 | Provisioned |
+| FABRIC | l3leaf | dc1-borderleaf2 | 192.168.0.108/24 | Provisioned |
+| FABRIC | l3leaf | dc1-leaf1 | 192.168.0.101/24 | Provisioned |
+| FABRIC | l3leaf | dc1-leaf2 | 192.168.0.102/24 | Provisioned |
+| FABRIC | l3leaf | dc1-leaf3 | 192.168.0.103/24 | Provisioned |
+| FABRIC | l3leaf | dc1-leaf4 | 192.168.0.104/24 | Provisioned |
+| FABRIC | l3leaf | dc1-leaf5 | 192.168.0.105/24 | Provisioned |
+| FABRIC | l3leaf | dc1-leaf6 | 192.168.0.106/24 | Provisioned |
+| FABRIC | spine | dc1-spine1 | 192.168.0.111/24 | Provisioned |
+| FABRIC | spine | dc1-spine2 | 192.168.0.112/24 | Provisioned |
+| FABRIC | l3leaf | dc2-borderleaf1 | 192.168.0.207/24 | Provisioned |
+| FABRIC | l3leaf | dc2-borderleaf2 | 192.168.0.208/24 | Provisioned |
+| FABRIC | l3leaf | dc2-leaf1 | 192.168.0.201/24 | Provisioned |
+| FABRIC | l3leaf | dc2-leaf2 | 192.168.0.202/24 | Provisioned |
+| FABRIC | l3leaf | dc2-leaf3 | 192.168.0.203/24 | Provisioned |
+| FABRIC | l3leaf | dc2-leaf4 | 192.168.0.204/24 | Provisioned |
+| FABRIC | l3leaf | dc2-leaf5 | 192.168.0.205/24 | Provisioned |
+| FABRIC | l3leaf | dc2-leaf6 | 192.168.0.206/24 | Provisioned |
+| FABRIC | spine | dc2-spine1 | 192.168.0.113/24 | Provisioned |
+| FABRIC | spine | dc2-spine2 | 192.168.0.114/24 | Provisioned |
+| FABRIC | l3leaf | dc3-borderleaf1 | 192.168.0.137/24 | Provisioned |
+| FABRIC | l3leaf | dc3-borderleaf2 | 192.168.0.138/24 | Provisioned |
+| FABRIC | l3leaf | dc3-leaf1 | 192.168.0.131/24 | Provisioned |
+| FABRIC | l3leaf | dc3-leaf2 | 192.168.0.132/24 | Provisioned |
+| FABRIC | l3leaf | dc3-leaf3 | 192.168.0.133/24 | Provisioned |
+| FABRIC | l3leaf | dc3-leaf4 | 192.168.0.134/24 | Provisioned |
+| FABRIC | l3leaf | dc3-leaf5 | 192.168.0.135/24 | Provisioned |
+| FABRIC | l3leaf | dc3-leaf6 | 192.168.0.136/24 | Provisioned |
+| FABRIC | spine | dc3-spine1 | 192.168.0.115/24 | Provisioned |
+| FABRIC | spine | dc3-spine2 | 192.168.0.116/24 | Provisioned |
 
 > Provision status is based on Ansible inventory declaration and do not represent real status from CloudVision.
 
