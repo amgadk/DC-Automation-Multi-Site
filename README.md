@@ -22,6 +22,10 @@
 
 ## Fabric Switches and Management IP
 
+This fabric builds **3 independent DCs (DC1, DC2, DC3)**, each a self-contained spine/leaf/borderleaf pod.
+
+#### DC1
+
 | POD | Type | Node | Management IP | Provisioned in CloudVision |
 | --- | ---- | ---- | ------------- | -------------------------- |
 | FABRIC | l3leaf | dc1-borderleaf1 | 192.168.0.107/24 | Provisioned |
@@ -34,6 +38,11 @@
 | FABRIC | l3leaf | dc1-leaf6 | 192.168.0.106/24 | Provisioned |
 | FABRIC | spine | dc1-spine1 | 192.168.0.111/24 | Provisioned |
 | FABRIC | spine | dc1-spine2 | 192.168.0.112/24 | Provisioned |
+
+#### DC2
+
+| POD | Type | Node | Management IP | Provisioned in CloudVision |
+| --- | ---- | ---- | ------------- | -------------------------- |
 | FABRIC | l3leaf | dc2-borderleaf1 | 192.168.0.207/24 | Provisioned |
 | FABRIC | l3leaf | dc2-borderleaf2 | 192.168.0.208/24 | Provisioned |
 | FABRIC | l3leaf | dc2-leaf1 | 192.168.0.201/24 | Provisioned |
@@ -44,6 +53,11 @@
 | FABRIC | l3leaf | dc2-leaf6 | 192.168.0.206/24 | Provisioned |
 | FABRIC | spine | dc2-spine1 | 192.168.0.113/24 | Provisioned |
 | FABRIC | spine | dc2-spine2 | 192.168.0.114/24 | Provisioned |
+
+#### DC3
+
+| POD | Type | Node | Management IP | Provisioned in CloudVision |
+| --- | ---- | ---- | ------------- | -------------------------- |
 | FABRIC | l3leaf | dc3-borderleaf1 | 192.168.0.137/24 | Provisioned |
 | FABRIC | l3leaf | dc3-borderleaf2 | 192.168.0.138/24 | Provisioned |
 | FABRIC | l3leaf | dc3-leaf1 | 192.168.0.131/24 | Provisioned |
@@ -63,6 +77,8 @@
 | --- | ---- | ---- | ------------- | ---------------- |
 
 ## Fabric Topology
+
+#### DC1
 
 | Type | Node | Node Interface | Peer Type | Peer Node | Peer Interface |
 | ---- | ---- | -------------- | --------- | --------- | -------------- |
@@ -90,6 +106,11 @@
 | l3leaf | dc1-leaf5 | Ethernet6 | mlag_peer | dc1-leaf6 | Ethernet6 |
 | l3leaf | dc1-leaf6 | Ethernet1 | spine | dc1-spine1 | Ethernet6 |
 | l3leaf | dc1-leaf6 | Ethernet2 | spine | dc1-spine2 | Ethernet6 |
+
+#### DC2
+
+| Type | Node | Node Interface | Peer Type | Peer Node | Peer Interface |
+| ---- | ---- | -------------- | --------- | --------- | -------------- |
 | l3leaf | dc2-borderleaf1 | Ethernet1 | spine | dc2-spine1 | Ethernet7 |
 | l3leaf | dc2-borderleaf1 | Ethernet2 | spine | dc2-spine2 | Ethernet7 |
 | l3leaf | dc2-borderleaf1 | Ethernet5 | mlag_peer | dc2-borderleaf2 | Ethernet5 |
@@ -114,6 +135,11 @@
 | l3leaf | dc2-leaf5 | Ethernet6 | mlag_peer | dc2-leaf6 | Ethernet6 |
 | l3leaf | dc2-leaf6 | Ethernet1 | spine | dc2-spine1 | Ethernet6 |
 | l3leaf | dc2-leaf6 | Ethernet2 | spine | dc2-spine2 | Ethernet6 |
+
+#### DC3
+
+| Type | Node | Node Interface | Peer Type | Peer Node | Peer Interface |
+| ---- | ---- | -------------- | --------- | --------- | -------------- |
 | l3leaf | dc3-borderleaf1 | Ethernet1 | spine | dc3-spine1 | Ethernet7 |
 | l3leaf | dc3-borderleaf1 | Ethernet2 | spine | dc3-spine2 | Ethernet7 |
 | l3leaf | dc3-borderleaf1 | Ethernet5 | mlag_peer | dc3-borderleaf2 | Ethernet5 |
@@ -143,13 +169,15 @@
 
 ### Fabric Point-To-Point Links
 
-| Uplink IPv4 Pool | Available Addresses | Assigned addresses | Assigned Address % |
-| ---------------- | ------------------- | ------------------ | ------------------ |
-| 10.10.200.0/22 | 1024 | 32 | 3.13 % |
-| 10.20.200.0/22 | 1024 | 32 | 3.13 % |
-| 10.30.200.0/22 | 1024 | 32 | 3.13 % |
+| DC | Uplink IPv4 Pool | Available Addresses | Assigned addresses | Assigned Address % |
+| -- | ---------------- | ------------------- | ------------------ | ------------------ |
+| DC1 | 10.10.200.0/22 | 1024 | 32 | 3.13 % |
+| DC2 | 10.20.200.0/22 | 1024 | 32 | 3.13 % |
+| DC3 | 10.30.200.0/22 | 1024 | 32 | 3.13 % |
 
 ### Point-To-Point Links Node Allocation
+
+#### DC1
 
 | Node | Node Interface | Node IP Address | Peer Node | Peer Interface | Peer IP Address |
 | ---- | -------------- | --------------- | --------- | -------------- | --------------- |
@@ -169,6 +197,11 @@
 | dc1-leaf5 | Ethernet2 | 10.10.201.171/31 | dc1-spine2 | Ethernet5 | 10.10.201.170/31 |
 | dc1-leaf6 | Ethernet1 | 10.10.201.173/31 | dc1-spine1 | Ethernet6 | 10.10.201.172/31 |
 | dc1-leaf6 | Ethernet2 | 10.10.201.175/31 | dc1-spine2 | Ethernet6 | 10.10.201.174/31 |
+
+#### DC2
+
+| Node | Node Interface | Node IP Address | Peer Node | Peer Interface | Peer IP Address |
+| ---- | -------------- | --------------- | --------- | -------------- | --------------- |
 | dc2-borderleaf1 | Ethernet1 | 10.20.201.253/31 | dc2-spine1 | Ethernet7 | 10.20.201.252/31 |
 | dc2-borderleaf1 | Ethernet2 | 10.20.201.255/31 | dc2-spine2 | Ethernet7 | 10.20.201.254/31 |
 | dc2-borderleaf2 | Ethernet1 | 10.20.202.1/31 | dc2-spine1 | Ethernet8 | 10.20.202.0/31 |
@@ -185,6 +218,11 @@
 | dc2-leaf5 | Ethernet2 | 10.20.201.247/31 | dc2-spine2 | Ethernet5 | 10.20.201.246/31 |
 | dc2-leaf6 | Ethernet1 | 10.20.201.249/31 | dc2-spine1 | Ethernet6 | 10.20.201.248/31 |
 | dc2-leaf6 | Ethernet2 | 10.20.201.251/31 | dc2-spine2 | Ethernet6 | 10.20.201.250/31 |
+
+#### DC3
+
+| Node | Node Interface | Node IP Address | Peer Node | Peer Interface | Peer IP Address |
+| ---- | -------------- | --------------- | --------- | -------------- | --------------- |
 | dc3-borderleaf1 | Ethernet1 | 10.30.202.37/31 | dc3-spine1 | Ethernet7 | 10.30.202.36/31 |
 | dc3-borderleaf1 | Ethernet2 | 10.30.202.39/31 | dc3-spine2 | Ethernet7 | 10.30.202.38/31 |
 | dc3-borderleaf2 | Ethernet1 | 10.30.202.41/31 | dc3-spine1 | Ethernet8 | 10.30.202.40/31 |
@@ -204,13 +242,15 @@
 
 ### Loopback Interfaces (BGP EVPN Peering)
 
-| Loopback Pool | Available Addresses | Assigned addresses | Assigned Address % |
-| ------------- | ------------------- | ------------------ | ------------------ |
-| 10.255.10.0/24 | 256 | 10 | 3.91 % |
-| 10.255.20.0/24 | 256 | 10 | 3.91 % |
-| 10.255.30.0/24 | 256 | 10 | 3.91 % |
+| DC | Loopback Pool | Available Addresses | Assigned addresses | Assigned Address % |
+| -- | ------------- | ------------------- | ------------------ | ------------------ |
+| DC1 | 10.255.10.0/24 | 256 | 10 | 3.91 % |
+| DC2 | 10.255.20.0/24 | 256 | 10 | 3.91 % |
+| DC3 | 10.255.30.0/24 | 256 | 10 | 3.91 % |
 
 ### Loopback0 Interfaces Node Allocation
+
+#### DC1
 
 | POD | Node | Loopback0 |
 | --- | ---- | --------- |
@@ -224,6 +264,11 @@
 | FABRIC | dc1-leaf6 | 10.255.10.108/32 |
 | FABRIC | dc1-spine1 | 10.255.10.100/32 |
 | FABRIC | dc1-spine2 | 10.255.10.101/32 |
+
+#### DC2
+
+| POD | Node | Loopback0 |
+| --- | ---- | --------- |
 | FABRIC | dc2-borderleaf1 | 10.255.20.128/32 |
 | FABRIC | dc2-borderleaf2 | 10.255.20.129/32 |
 | FABRIC | dc2-leaf1 | 10.255.20.122/32 |
@@ -234,6 +279,11 @@
 | FABRIC | dc2-leaf6 | 10.255.20.127/32 |
 | FABRIC | dc2-spine1 | 10.255.20.120/32 |
 | FABRIC | dc2-spine2 | 10.255.20.121/32 |
+
+#### DC3
+
+| POD | Node | Loopback0 |
+| --- | ---- | --------- |
 | FABRIC | dc3-borderleaf1 | 10.255.30.138/32 |
 | FABRIC | dc3-borderleaf2 | 10.255.30.139/32 |
 | FABRIC | dc3-leaf1 | 10.255.30.132/32 |
@@ -247,12 +297,14 @@
 
 ### VTEP Loopback VXLAN Tunnel Source Interfaces (VTEPs Only)
 
-| VTEP Loopback Pool | Available Addresses | Assigned addresses | Assigned Address % |
-| ------------------ | ------------------- | ------------------ | ------------------ |
-| 10.255.1.0/24 | 256 | 16 | 6.25 % |
-| 10.255.2.0/24 | 256 | 8 | 3.13 % |
+| DC | VTEP Loopback Pool | Available Addresses | Assigned addresses | Assigned Address % |
+| -- | ------------------ | ------------------- | ------------------ | ------------------ |
+| DC1/DC3 | 10.255.1.0/24 | 256 | 16 | 6.25 % |
+| DC2 | 10.255.2.0/24 | 256 | 8 | 3.13 % |
 
 ### VTEP Loopback Node allocation
+
+#### DC1
 
 | POD | Node | Loopback1 |
 | --- | ---- | --------- |
@@ -264,6 +316,11 @@
 | FABRIC | dc1-leaf4 | 10.255.1.105/32 |
 | FABRIC | dc1-leaf5 | 10.255.1.107/32 |
 | FABRIC | dc1-leaf6 | 10.255.1.107/32 |
+
+#### DC2
+
+| POD | Node | Loopback1 |
+| --- | ---- | --------- |
 | FABRIC | dc2-borderleaf1 | 10.255.2.128/32 |
 | FABRIC | dc2-borderleaf2 | 10.255.2.128/32 |
 | FABRIC | dc2-leaf1 | 10.255.2.122/32 |
@@ -272,6 +329,11 @@
 | FABRIC | dc2-leaf4 | 10.255.2.124/32 |
 | FABRIC | dc2-leaf5 | 10.255.2.126/32 |
 | FABRIC | dc2-leaf6 | 10.255.2.126/32 |
+
+#### DC3
+
+| POD | Node | Loopback1 |
+| --- | ---- | --------- |
 | FABRIC | dc3-borderleaf1 | 10.255.1.138/32 |
 | FABRIC | dc3-borderleaf2 | 10.255.1.138/32 |
 | FABRIC | dc3-leaf1 | 10.255.1.132/32 |
