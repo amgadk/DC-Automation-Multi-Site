@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Reads AVD structured configs and produces:
-  - a CSV of all user VLANs with their subnets per campus
+  - a CSV of all user VLANs with their subnets per dc
   - a Group_Inputs YAML for upload to the management system
 """
 
@@ -25,11 +25,11 @@ MAX_USER_VLAN = 4000
 POLICY_ID_BASE = 256
 
 
-def campus_from_hostname(hostname):
-    """Derive campus name from device hostname prefix (e.g. c1-leaf1 -> CAMPUS1)."""
+def dc_from_hostname(hostname):
+    """Derive dc name from device hostname prefix (e.g. dc1-leaf1 -> DC1)."""
     prefix = hostname.split("-")[0].lower()
-    if prefix.startswith("c") and prefix[1:].isdigit():
-        return f"CAMPUS{prefix[1:]}"
+    if prefix.startswith("dc") and prefix[2:].isdigit():
+        return f"DC{prefix[2:]}"
     return prefix.upper()
 
 
@@ -40,14 +40,14 @@ def network_from_address(ip_with_prefix):
 
 def collect_vlan_data(configs_dir):
     """
-    Returns a dict keyed by (vlan_id, campus) with values:
+    Returns a dict keyed by (vlan_id, dc) with values:
     { "vlan_name": str, "subnet": str, "gateway": str }
     """
     data = {}
 
     for filepath in sorted(glob.glob(os.path.join(configs_dir, "*.yml"))):
         hostname = os.path.splitext(os.path.basename(filepath))[0]
-        campus = campus_from_hostname(hostname)
+        dc = dc_from_hostname(hostname)
 
         with open(filepath) as f:
             config = yaml.safe_load(f)
@@ -75,7 +75,7 @@ def collect_vlan_data(configs_dir):
             if not gateways:
                 continue
 
-            key = (vlan_id, campus)
+            key = (vlan_id, dc)
             if key not in data:
                 data[key] = {
                     "vlan_name": vlan_name,
@@ -93,12 +93,12 @@ def write_csv(data, output_path):
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["VLAN ID", "VLAN Name", "Campus", "Subnet", "Gateway"])
-        for (vlan_id, campus), info in rows:
+        writer.writerow(["VLAN ID", "VLAN Name", "DC", "Subnet", "Gateway"])
+        for (vlan_id, dc), info in rows:
             writer.writerow([
                 vlan_id,
                 info["vlan_name"],
-                campus,
+                dc,
                 info["subnet"],
                 info["gateway"],
             ])
@@ -112,17 +112,12 @@ def group_name(vlan_name):
     return parts[0].capitalize() + ("_" + parts[1] if len(parts) > 1 else "")
 
 
-def campus_display(campus):
-    """Convert e.g. CAMPUS1 -> Campus1 for policy and domain names."""
-    return campus[0] + campus[1:].lower()
-
-
 def build_yaml_structure(data):
-    campuses = sorted(set(campus for (_, campus) in data.keys()))
+    dcs = sorted(set(dc for (_, dc) in data.keys()))
     vrfs = sorted(set(info["vrf"] for info in data.values() if info["vrf"]))
     primary_vrf = vrfs[0] if vrfs else "default"
 
-    # Group subnets by vlan_name across all campuses
+    # Group subnets by vlan_name across all dcs
     groups = {}
     for (vlan_id, _), info in data.items():
         name = group_name(info["vlan_name"])
@@ -142,9 +137,8 @@ def build_yaml_structure(data):
     policies = []
     security_domains = []
 
-    for idx, campus in enumerate(campuses):
-        display = campus_display(campus)
-        policy_name = f"{display}-Policy-1"
+    for idx, dc in enumerate(dcs):
+        policy_name = f"{dc}-Policy-1"
 
         hidden_policy_id_mapper.append({
             "hiddenPolicyId": POLICY_ID_BASE + idx,
@@ -157,7 +151,7 @@ def build_yaml_structure(data):
                     "domainPolicies": [{"name": policy_name, "vrf": primary_vrf}]
                 }
             },
-            "tags": {"query": f"security-domain:{display}"},
+            "tags": {"query": f"security-domain:{dc}"},
         })
 
     return {

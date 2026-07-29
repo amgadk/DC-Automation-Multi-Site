@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Reads an ANTA NRFU JSON report (anta nrfu json -o <file>) and prints a
-department-to-department connectivity summary: for each (campus, source
+department-to-department connectivity summary: for each (dc, source
 department, destination department) triple, whether ICMP/TCP/UDP/Telnet
 passed across every host-pair ANTA actually tested for that combination.
 
@@ -29,21 +29,21 @@ PROTOCOLS = ["ICMP", "TCP", "UDP", "Telnet"]
 # (rather than imported) so this script only depends on `rich`, not on
 # anta/pydantic being importable.
 PEER_DEVICES = {
-    "172.16.11.10": "c1-Staff-H1",
-    "172.16.21.10": "c1-Media-H2",
-    "172.16.31.10": "c1-IOT-H3",
-    "172.16.41.10": "c1-Sales-H4",
-    "172.16.12.10": "c2-Staff-H1",
-    "172.16.22.10": "c2-Media-H2",
-    "172.16.32.10": "c2-IOT-H3",
-    "172.16.42.10": "c2-Sales-H4",
-    "172.16.13.10": "c3-Staff-H1",
-    "172.16.23.10": "c3-Media-H2",
-    "172.16.33.10": "c3-IOT-H3",
-    "172.16.43.10": "c3-Sales-H4",
+    "172.16.11.10": "dc1-Staff-H1",
+    "172.16.21.10": "dc1-Media-H2",
+    "172.16.31.10": "dc1-IOT-H3",
+    "172.16.41.10": "dc1-Sales-H4",
+    "172.16.12.10": "dc2-Staff-H1",
+    "172.16.22.10": "dc2-Media-H2",
+    "172.16.32.10": "dc2-IOT-H3",
+    "172.16.42.10": "dc2-Sales-H4",
+    "172.16.13.10": "dc3-Staff-H1",
+    "172.16.23.10": "dc3-Media-H2",
+    "172.16.33.10": "dc3-IOT-H3",
+    "172.16.43.10": "dc3-Sales-H4",
 }
 
-HOSTNAME_RE = re.compile(r"^c(\d+)-([A-Za-z]+)-H\d+$")
+HOSTNAME_RE = re.compile(r"^dc(\d+)-([A-Za-z]+)-H\d+$")
 FROM_TO_RE = re.compile(r"from (\S+) to (\S+) \(Port")
 ICMP_PREFIX = "ICMP reachability validation for: "
 ICMP_FAILED_RE = re.compile(r"target device: (\S+)")
@@ -51,11 +51,11 @@ IPV4_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 
 
 def department(hostname):
-    """Split a device hostname like c1-Staff-H1 into ('campus1', 'Staff')."""
+    """Split a device hostname like dc1-Staff-H1 into ('dc1', 'Staff')."""
     m = HOSTNAME_RE.match(hostname)
     if not m:
         return None
-    return f"campus{m.group(1)}", m.group(2)
+    return f"dc{m.group(1)}", m.group(2)
 
 
 def destinations_from_messages(messages):
@@ -120,11 +120,11 @@ def pairs_from_result(result):
 
 
 def build_summary(results):
-    """Return ({(campus, src_dept, dst_dept): {protocol: [total, passed]}}, unattributed).
+    """Return ({(dc, src_dept, dst_dept): {protocol: [total, passed]}}, unattributed).
 
     `unattributed` holds (source, dest, test, status, detail) tuples for any
     host-pair whose source/destination couldn't be mapped to a known
-    campus/department - kept separate so the caller can still surface them
+    dc/department - kept separate so the caller can still surface them
     instead of them disappearing.
     """
     summary = defaultdict(lambda: {p: [0, 0] for p in PROTOCOLS})
@@ -140,9 +140,9 @@ def build_summary(results):
                 detail = "; ".join(result.get("messages", [])) or result["description"]
                 unattributed.append((source, dest, result["test"], result["result"], detail))
                 continue
-            src_campus, src_dept = src
+            src_dc, src_dept = src
             _, dst_dept = dst
-            counts = summary[(src_campus, src_dept, dst_dept)][result["test"]]
+            counts = summary[(src_dc, src_dept, dst_dept)][result["test"]]
             counts[0] += 1
             counts[1] += 1 if passed else 0
 
@@ -151,16 +151,16 @@ def build_summary(results):
 
 def render_table(summary):
     table = Table(title="Department Connectivity Summary", header_style="bold cyan")
-    table.add_column("Campus")
+    table.add_column("DC")
     table.add_column("Source")
     table.add_column("Dest")
     for proto in PROTOCOLS:
         table.add_column(proto, justify="center")
 
-    for campus, src, dst in sorted(summary):
-        row = [campus, src, dst]
+    for dc, src, dst in sorted(summary):
+        row = [dc, src, dst]
         for proto in PROTOCOLS:
-            total, passed = summary[(campus, src, dst)][proto]
+            total, passed = summary[(dc, src, dst)][proto]
             if total == 0:
                 row.append("[dim]-[/dim]")
             elif passed == total:

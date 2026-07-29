@@ -33,123 +33,123 @@ all:
         # ansible_become: yes
         # ansible_become_method: enable
       children:
-        CAMPUS1:
+        DC1:
           children:
-            C1-SPINES:
+            DC1-SPINES:
               vars:
                 type: spine
               hosts:
-                c1-spine1:
+                dc1-spine1:
                   ansible_host: 192.168.0.111
-                c1-spine2:
+                dc1-spine2:
                   ansible_host: 192.168.0.112
-            C1-LEAVES:
+            DC1-LEAVES:
               vars: 
                 type: l3leaf
               hosts:
-                c1-leaf1:
+                dc1-leaf1:
                   ansible_host: 192.168.0.101
-                c1-leaf2:
+                dc1-leaf2:
                   ansible_host: 192.168.0.102
-                c1-leaf3:
+                dc1-leaf3:
                   ansible_host: 192.168.0.103
-                c1-leaf4:
+                dc1-leaf4:
                   ansible_host: 192.168.0.104
-                c1-leaf5:
+                dc1-leaf5:
                   ansible_host: 192.168.0.105
-                c1-leaf6:
+                dc1-leaf6:
                   ansible_host: 192.168.0.106
-                c1-borderleaf1:
+                dc1-borderleaf1:
                   ansible_host: 192.168.0.107
-                c1-borderleaf2:
+                dc1-borderleaf2:
                   ansible_host: 192.168.0.108
-            # C1-ZTX:
+            # DC1-ZTX:
             #   vars: 
             #     type: service_leaf
             #   hosts:
-            #     c1-ZTX-Monitor1:
+            #     dc1-ZTX-Monitor1:
             #       ansible_host: 192.168.0.121
 
-        CAMPUS2:
+        DC2:
           children:
-            C2-SPINES:
+            DC2-SPINES:
               vars:
                 type: spine
               hosts:
-                c2-spine1:
+                dc2-spine1:
                   ansible_host: 192.168.0.113
-                c2-spine2:
+                dc2-spine2:
                   ansible_host: 192.168.0.114
-            C2-LEAVES:
+            DC2-LEAVES:
               vars: 
                 type: l3leaf
               hosts:
-                c2-leaf1:
+                dc2-leaf1:
                   ansible_host: 192.168.0.201
-                c2-leaf2:
+                dc2-leaf2:
                   ansible_host: 192.168.0.202
-                c2-leaf3:
+                dc2-leaf3:
                   ansible_host: 192.168.0.203
-                c2-leaf4:
+                dc2-leaf4:
                   ansible_host: 192.168.0.204
-                c2-leaf5:
+                dc2-leaf5:
                   ansible_host: 192.168.0.205
-                c2-leaf6:
+                dc2-leaf6:
                   ansible_host: 192.168.0.206
-                c2-borderleaf1:
+                dc2-borderleaf1:
                   ansible_host: 192.168.0.207
-                c2-borderleaf2:
+                dc2-borderleaf2:
                   ansible_host: 192.168.0.208
-            # C2-ZTX:
+            # DC2-ZTX:
             #   vars: 
             #     type: service_leaf
             #   hosts:
-            #     c1-ZTX-Monitor1:
+            #     dc1-ZTX-Monitor1:
             #       ansible_host: 192.168.0.123
 
-        CAMPUS3:
+        DC3:
           children:
-            C3-SPINES:
+            DC3-SPINES:
               vars:
                 type: spine
               hosts:
-                c3-spine1:
+                dc3-spine1:
                   ansible_host: 192.168.0.115
-                c3-spine2:
+                dc3-spine2:
                   ansible_host: 192.168.0.116
-            C3-LEAVES:
+            DC3-LEAVES:
               vars: 
                 type: l3leaf
               hosts:
-                c3-leaf1:
+                dc3-leaf1:
                   ansible_host: 192.168.0.131
-                c3-leaf2:
+                dc3-leaf2:
                   ansible_host: 192.168.0.132
-                c3-leaf3:
+                dc3-leaf3:
                   ansible_host: 192.168.0.133
-                c3-leaf4:
+                dc3-leaf4:
                   ansible_host: 192.168.0.134
-                c3-leaf5:
+                dc3-leaf5:
                   ansible_host: 192.168.0.135
-                c3-leaf6:
+                dc3-leaf6:
                   ansible_host: 192.168.0.136
-                c3-borderleaf1:
+                dc3-borderleaf1:
                   ansible_host: 192.168.0.137
-                c3-borderleaf2:
+                dc3-borderleaf2:
                   ansible_host: 192.168.0.138
-            # C2-ZTX:
+            # DC2-ZTX:
             #   vars: 
             #     type: service_leaf
             #   hosts:
-            #     c1-ZTX-Monitor1:
+            #     dc1-ZTX-Monitor1:
             #       ansible_host: 192.168.0.123
     EVPN_SERVICES:
       children:
-        C1-LEAVES:
-        C2-LEAVES:
-        C3-LEAVES:
+        DC1-LEAVES:
+        DC2-LEAVES:
+        DC3-LEAVES:
     ENDPOINT_CONNECT:
       children:
-        C1-LEAVES:
-        C2-LEAVES:
-        C3-LEAVES:
+        DC1-LEAVES:
+        DC2-LEAVES:
+        DC3-LEAVES:

@@ -3,7 +3,7 @@ help: ## Display help message
 	@grep -E '^[0-9a-zA-Z_-]+\.*[0-9a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
 
 ########################################################
-# Campus 1
+# Fabric Build, Deploy & Validate
 ########################################################
 
 
@@ -31,21 +31,21 @@ ANTA_REPORT_DIR:= testing/reports
 ANTA_USER      := arista
 ANTA_PASSWORD  := Arista123!
 
-# --- CAMPUS SELECTION ---
-# Usage: make test campus1 | make test campus2 | make test campus3 | make test all
-# Each host in testing/anta_hosts.yml is tagged campus1/campus2/campus3, so
-# passing a campus name restricts the run to that campus via `anta --tags`.
-CAMPUSES  := campus1 campus2 campus3
-CAMPUS_ARG:= $(filter $(CAMPUSES),$(MAKECMDGOALS))
-ifneq ($(CAMPUS_ARG),)
-ANTA_TAGS := --tags $(CAMPUS_ARG)
+# --- DC SELECTION ---
+# Usage: make test dc1 | make test dc2 | make test dc3 | make test all
+# Each host in testing/anta_hosts.yml is tagged dc1/dc2/dc3, so
+# passing a dc name restricts the run to that dc via `anta --tags`.
+DCS  := dc1 dc2 dc3
+DC_ARG:= $(filter $(DCS),$(MAKECMDGOALS))
+ifneq ($(DC_ARG),)
+ANTA_TAGS := --tags $(DC_ARG)
 else
 ANTA_TAGS :=
 endif
 
-# Swallow campus/all as plain arguments instead of make targets to build.
-.PHONY: $(CAMPUSES) all
-$(CAMPUSES) all:
+# Swallow dc/all as plain arguments instead of make targets to build.
+.PHONY: $(DCS) all
+$(DCS) all:
 	@:
 
 # ANTA's table view sizes its Message(s)/Description columns to the detected
@@ -54,25 +54,25 @@ $(CAMPUSES) all:
 # squeezing failure reasons into unreadable wrapped fragments. Forcing a wide
 # COLUMNS below keeps the full failure reason intact and readable.
 .PHONY: test
-test: ## Run ANTA NRFU tests (Terminal Grid Table view). Add campus1|campus2|campus3|all to scope the run
+test: ## Run ANTA NRFU tests (Terminal Grid Table view). Add dc1|dc2|dc3|all to scope the run
 	@echo "Running parallel traffic verification matrix..."
 	COLUMNS=250 PYTHONPATH=$(PWD) anta nrfu --inventory $(ANTA_INVENTORY) --catalog $(ANTA_CATALOG) --username $(ANTA_USER) --password $(ANTA_PASSWORD) --insecure $(ANTA_TAGS) table
 
 
 .PHONY: text
-text: ## Run ANTA NRFU tests (Raw Text Stream view). Add campus1|campus2|campus3|all to scope the run
+text: ## Run ANTA NRFU tests (Raw Text Stream view). Add dc1|dc2|dc3|all to scope the run
 	@echo "Streaming raw text testing matrix..."
 	anta nrfu --inventory $(ANTA_INVENTORY) --catalog $(ANTA_CATALOG) --username $(ANTA_USER) --password $(ANTA_PASSWORD) --insecure $(ANTA_TAGS) text
 
 .PHONY: report
-report: ## Run ANTA NRFU tests and generate permanent Markdown logs. Add campus1|campus2|campus3|all to scope the run
+report: ## Run ANTA NRFU tests and generate permanent Markdown logs. Add dc1|dc2|dc3|all to scope the run
 	@echo "Generating permanent Markdown test records..."
 	@mkdir -p $(ANTA_REPORT_DIR)
 	PYTHONPATH=$(PWD) anta nrfu --inventory $(ANTA_INVENTORY) --catalog $(ANTA_CATALOG) --username $(ANTA_USER) --password $(ANTA_PASSWORD) --insecure $(ANTA_TAGS) md-report --md-output $(ANTA_REPORT_DIR)/anta_report.md
 	@echo "Report saved successfully to $(ANTA_REPORT_DIR)/anta_report.md"
 
 .PHONY: test-summary
-test-summary: ## Run ANTA NRFU tests and print a department-to-department connectivity summary. Add campus1|campus2|campus3|all to scope the run
+test-summary: ## Run ANTA NRFU tests and print a department-to-department connectivity summary. Add dc1|dc2|dc3|all to scope the run
 	@echo "Running parallel traffic verification matrix..."
 	@mkdir -p $(ANTA_REPORT_DIR)
 	@PYTHONPATH=$(PWD) anta nrfu --inventory $(ANTA_INVENTORY) --catalog $(ANTA_CATALOG) --username $(ANTA_USER) --password $(ANTA_PASSWORD) --insecure $(ANTA_TAGS) json -o $(ANTA_REPORT_DIR)/nrfu_results.json

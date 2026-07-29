@@ -4,43 +4,43 @@ inputs:
   hiddenIntersectedGroupsMapper: []
   hiddenPolicyIdMapper:
     - hiddenPolicyId: 256
-      hiddenPolicyName: Campus1-Policy-1
+      hiddenPolicyName: DC1-Policy-1
     - hiddenPolicyId: 257
-      hiddenPolicyName: Campus2-Policy-1
+      hiddenPolicyName: DC2-Policy-1
     - hiddenPolicyId: 258
-      hiddenPolicyName: Campus3-Policy-1
+      hiddenPolicyName: DC3-Policy-1
   hiddenVrfMapper:
     - vrfKey: 0
       vrfName: VRF-C
   policies:
-    - name: Campus1-Policy-1
+    - name: DC1-Policy-1
       policyRules: []
-    - name: Campus2-Policy-1
+    - name: DC2-Policy-1
       policyRules: []
-    - name: Campus3-Policy-1
+    - name: DC3-Policy-1
       policyRules: []
   securityDomains:
     - inputs:
         securityDomain:
           domainPolicies:
-            - name: Campus1-Policy-1
+            - name: DC1-Policy-1
               vrf: VRF-C
       tags:
-        query: security-domain:Campus1
+        query: security-domain:DC1
     - inputs:
         securityDomain:
           domainPolicies:
-            - name: Campus2-Policy-1
+            - name: DC2-Policy-1
               vrf: VRF-C
       tags:
-        query: security-domain:Campus2
+        query: security-domain:DC2
     - inputs:
         securityDomain:
           domainPolicies:
-            - name: Campus3-Policy-1
+            - name: DC3-Policy-1
               vrf: VRF-C
       tags:
-        query: security-domain:Campus3
+        query: security-domain:DC3
   staticGroups:
     - membership:
         members:

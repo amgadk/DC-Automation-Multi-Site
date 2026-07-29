@@ -8,18 +8,18 @@ from typing import Literal, Optional, List
 from anta.models import AntaTest, AntaCommand, AntaTemplate
 
 PEER_DEVICES = {
-    "172.16.11.10": "c1-Staff-H1",
-    "172.16.21.10": "c1-Media-H2",
-    "172.16.31.10": "c1-IOT-H3",
-    "172.16.41.10": "c1-Sales-H4",
-    "172.16.12.10": "c2-Staff-H1",
-    "172.16.22.10": "c2-Media-H2",
-    "172.16.32.10": "c2-IOT-H3",
-    "172.16.42.10": "c2-Sales-H4",
-    "172.16.13.10": "c3-Staff-H1",
-    "172.16.23.10": "c3-Media-H2",
-    "172.16.33.10": "c3-IOT-H3",
-    "172.16.43.10": "c3-Sales-H4",
+    "172.16.11.10": "dc1-Staff-H1",
+    "172.16.21.10": "dc1-Media-H2",
+    "172.16.31.10": "dc1-IOT-H3",
+    "172.16.41.10": "dc1-Sales-H4",
+    "172.16.12.10": "dc2-Staff-H1",
+    "172.16.22.10": "dc2-Media-H2",
+    "172.16.32.10": "dc2-IOT-H3",
+    "172.16.42.10": "dc2-Sales-H4",
+    "172.16.13.10": "dc3-Staff-H1",
+    "172.16.23.10": "dc3-Media-H2",
+    "172.16.33.10": "dc3-IOT-H3",
+    "172.16.43.10": "dc3-Sales-H4",
 }
 
 class TCP(AntaTest):
